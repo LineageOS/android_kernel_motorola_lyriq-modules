@@ -1017,11 +1017,14 @@ static enum power_supply_property battery_props[] = {
 	POWER_SUPPLY_PROP_CHARGE_COUNTER,
 	POWER_SUPPLY_PROP_TEMP,
 	POWER_SUPPLY_PROP_CAPACITY_LEVEL,
+#ifndef CONFIG_EXTERN_FG_MM8013
 	POWER_SUPPLY_PROP_TIME_TO_FULL_NOW,
+#endif
 	POWER_SUPPLY_PROP_CHARGE_FULL_DESIGN,
 	POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE,
 };
 
+#ifndef CONFIG_EXTERN_FG_MM8013
 static int bm_update_psy_property(struct mtk_battery *gm, enum bm_psy_prop prop)
 {
 	int ret_val = 0, ret = 0;
@@ -1087,8 +1090,7 @@ static int bm_update_psy_property(struct mtk_battery *gm, enum bm_psy_prop prop)
 	}
 	return ret_val;
 }
-
-#ifdef CONFIG_EXTERN_FG_MM8013
+#else
 int mmi_get_prop_from_bms(enum power_supply_property psp, union power_supply_propval *val)
 {
 	int rc;
@@ -1111,15 +1113,15 @@ static int bs_psy_get_property(struct power_supply *psy,
 	enum power_supply_property psp,
 	union power_supply_propval *val)
 {
-	int curr_avg = 0;
-	int remain_ui = 0, remain_mah = 0;
-	int time_to_full = 0;
 	struct mtk_battery_manager *bm;
 	struct battery_data *bs_data;
 #ifdef CONFIG_EXTERN_FG_MM8013
-	int ret = 0, qmax = 0;
+	int ret = 0;
 	union power_supply_propval prop = {0};
 #else
+	int curr_avg = 0;
+	int remain_ui = 0, remain_mah = 0;
+	int time_to_full = 0;
 	int ret = 0, qmax = 0, cycle = 0;
 	int q_max_uah = 0;
 	int volt_now = 0;
@@ -1346,6 +1348,7 @@ static int bs_psy_get_property(struct power_supply *psy,
 		val->intval = check_cap_level(bs_data->bat_capacity);
 #endif
 		break;
+#ifndef CONFIG_EXTERN_FG_MM8013
 	case POWER_SUPPLY_PROP_TIME_TO_FULL_NOW:
 		/* full or unknown must return 0 */
 		ret = check_cap_level(bs_data->bat_capacity);
@@ -1374,6 +1377,7 @@ static int bs_psy_get_property(struct power_supply *psy,
 		val->intval = abs(time_to_full);
 		ret = 0;
 		break;
+#endif
 	case POWER_SUPPLY_PROP_CHARGE_FULL_DESIGN:
 #ifdef CONFIG_EXTERN_FG_MM8013
 		ret = mmi_get_prop_from_bms(psp,&prop);
