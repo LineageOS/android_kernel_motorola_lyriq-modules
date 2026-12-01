@@ -30,7 +30,7 @@ kernel_dtstree(
             "**/*.bzl",
         ],
     ) + [
-	    "//kernel_device_modules-6.6:mgk_dt-bindings",
+	    "//vendor/motorola/modules:mgk_dt-bindings",
     ],
     visibility = ["//visibility:public"],
 )
@@ -38,9 +38,9 @@ kernel_dtstree(
 filegroup(
     name = "mtk_dtbo",
     srcs = [
-        "//kernel_device_modules-6.6:mgk_64_k66.user/mt6891-lyriq-evb-overlay.dtbo",
-        "//kernel_device_modules-6.6:mgk_64_k66.user/mt6891-lyriq-evt-overlay.dtbo",
-        "//kernel_device_modules-6.6:mgk_64_k66.user/mt6891-lyriq-dvt-overlay.dtbo",
+        "//vendor/motorola/modules:mgk_64_k66.user/mt6891-lyriq-evb-overlay.dtbo",
+        "//vendor/motorola/modules:mgk_64_k66.user/mt6891-lyriq-evt-overlay.dtbo",
+        "//vendor/motorola/modules:mgk_64_k66.user/mt6891-lyriq-dvt-overlay.dtbo",
     ],
     visibility = ["//visibility:public"],
 )
