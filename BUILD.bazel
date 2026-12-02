@@ -8,7 +8,7 @@ package(
 load("//vendor/mediatek/bazel_mgk_rules:mgk.bzl", "define_mgk")
 
 mgk_kmi_symbol_list = "//common:android/abi_gki_aarch64_mtk"
-mgk_additional_kmi_symbol_lists = ["//common:aarch64_additional_kmi_symbol_lists"]
+mgk_additional_kmi_symbol_lists = ["//common:aarch64_additional_kmi_symbol_lists"] + [":android/abi_gki_aarch64_lineage"]
 KMI_white_list = [":KMI_white_list"]
 
 filegroup(
